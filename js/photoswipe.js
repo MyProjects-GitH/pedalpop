@@ -112,6 +112,11 @@ function initializeLightbox(image) {
       return;
     }
 
+    const currentSlide = lightbox.pswp.currSlide;
+    if (currentSlide && currentSlide.currZoomLevel > currentSlide.zoomLevels.fit) {
+      return;
+    }
+
     const [pointerId, activePointer] = activePointers.entries().next().value;
     const point = points.find((currentPoint) => currentPoint.id === pointerId);
     if (!point) {
