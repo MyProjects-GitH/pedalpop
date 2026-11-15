@@ -11,9 +11,11 @@
     <link
         href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
         rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/photoswipe/5.4.4/photoswipe.min.css" />
     <link rel="stylesheet" href="css/style.css" />
     <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
     <script src="js/order.js" defer></script>
+    <script src="js/photoswipe.js" type="module"></script>
 </head>
 
 <body class="order-page">
@@ -39,7 +41,7 @@
 
         <section class="order-layout" id="order-layout" hidden>
             <article class="order-bike-card" aria-labelledby="order-bike-name">
-                <div class="order-bike-image" id="order-bike-image" role="button" tabindex="0" aria-label="Lihat foto sepeda yang dipilih"></div>
+                <a class="order-bike-image" id="order-bike-image" aria-label="Lihat foto sepeda yang dipilih"></a>
                 <div class="order-bike-details">
                     <span class="order-bike-label"><i data-lucide="bike" aria-hidden="true"></i> Sepeda pilihanmu</span>
                     <h2 id="order-bike-name"></h2>
@@ -76,12 +78,22 @@
 
                 <div class="order-form-row">
                     <div>
-                        <label for="rental-hours">Pilih durasi sewa</label>
-                        <select id="rental-hours" name="rentalHours" required>
-                            <option value="2" data-price="25000">2 jam - Rp25.000</option>
-                            <option value="3" data-price="35000">3 jam - Rp35.000</option>
-                            <option value="4" data-price="40000">4 jam - Rp40.000</option>
-                        </select>
+                        <span class="rental-duration-label" id="rental-hours-label">Pilih durasi sewa</span>
+                        <div class="rental-duration-options" id="rental-hours" role="radiogroup" aria-labelledby="rental-hours-label">
+                            <div class="rental-duration-option" role="radio" aria-checked="true" tabindex="0" data-duration="2" data-price="25000">
+                                <span>2 jam</span>
+                                <span>Rp25.000</span>
+                            </div>
+                            <div class="rental-duration-option" role="radio" aria-checked="false" tabindex="-1" data-duration="3" data-price="35000">
+                                <span>3 jam</span>
+                                <span>Rp35.000</span>
+                            </div>
+                            <div class="rental-duration-option" role="radio" aria-checked="false" tabindex="-1" data-duration="4" data-price="40000">
+                                <span>4 jam</span>
+                                <span>Rp40.000</span>
+                            </div>
+                        </div>
+                        <input id="rental-hours-value" name="rentalHours" type="hidden" value="2" />
                     </div>
                 </div>
 
@@ -105,14 +117,6 @@
             <a class="order-submit order-error-link" href="index.html#pilih-sepeda">Lihat daftar sepeda</a>
         </section>
     </main>
-
-    <dialog class="bike-image-dialog" id="bike-image-dialog" aria-labelledby="bike-image-caption">
-        <button class="bike-image-dialog-close" id="bike-image-dialog-close" type="button" aria-label="Tutup foto">
-            <i data-lucide="x" aria-hidden="true"></i>
-        </button>
-        <div class="bike-image-dialog-photo" id="bike-image-dialog-photo" role="img"></div>
-        <p class="bike-image-dialog-caption" id="bike-image-caption"></p>
-    </dialog>
 
     <footer class="developer-credit" aria-label="Informasi developer">
         <span>Dikembangkan oleh <strong>Irfan Nugraha.S.Kom</strong></span>

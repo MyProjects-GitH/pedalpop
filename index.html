@@ -11,9 +11,11 @@
     <link
         href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
         rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/photoswipe/5.4.4/photoswipe.min.css" />
     <link rel="stylesheet" href="css/style.css" />
     <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
     <script src="js/app.js" defer></script>
+    <script src="js/photoswipe.js" type="module"></script>
 </head>
 
 <body>
@@ -54,7 +56,7 @@
                     <h2 id="bikes-title">Sepeda di dekatmu</h2>
                 </div>
                 <div class="section-actions">
-                    <span class="result-count" id="result-count">6 sepeda</span>
+                    <span class="result-count" id="result-count">11 sepeda</span>
                     <span class="result-count" id="result-count">|</span>
                     <span class="result-count" id="result-count">Filter Harga :</span>
                     <div class="price-sort-buttons" role="group" aria-label="Urutkan sepeda berdasarkan harga">
@@ -74,8 +76,7 @@
 
             <div class="bike-grid" id="bike-grid">
                 <article class="bike-card" data-search="polygon path 3 sepeda gunung dago bandung" data-price="20000">
-                    <div class="bike-image image-mtb-26" role="button" tabindex="0" aria-label="Sepeda gunung Polygon di jalur alam" title="Klik untuk memperbesar foto">
-                    </div>
+                    <a class="bike-image image-mtb-26" href="img/MTB-26.jpg" data-pswp-width="933" data-pswp-height="933" data-pswp-caption="MTB-26" aria-label="Sepeda gunung Polygon di jalur alam"></a>
                     <div class="bike-details">
                         <h3>MTB-26</h3>
                         <p class="bike-inclusion">
@@ -98,8 +99,7 @@
                 </article>
 
                 <article class="bike-card" data-search="united clovis city bike sepeda kota braga bandung" data-price="20000">
-                    <div class="bike-image image-mtb-27-5" role="button" tabindex="0" aria-label="Sepeda kota United Clovis" title="Klik untuk memperbesar foto">
-                    </div>
+                    <a class="bike-image image-mtb-27-5" href="img/MTB-27.jpeg" data-pswp-width="3024" data-pswp-height="3024" data-pswp-caption="MTB-27.5" aria-label="Sepeda kota United Clovis"></a>
                     <div class="bike-details">
                         <h3>MTB-27.5</h3>
                         <p class="bike-inclusion">
@@ -122,8 +122,7 @@
                 </article>
 
                 <article class="bike-card" data-search="trek marlin 5 sepeda gunung mtb" data-price="20000">
-                    <div class="bike-image image-pro-action-tosca" role="button" tabindex="0" aria-label="Sepeda gunung Trek Marlin 5" title="Klik untuk memperbesar foto">
-                    </div>
+                    <a class="bike-image image-pro-action-tosca" href="img/Pro%20Action%20Tosca.jpg" data-pswp-width="3024" data-pswp-height="3024" data-pswp-caption="Pro Action Tosca" aria-label="Sepeda gunung Trek Marlin 5"></a>
                     <div class="bike-details">
                         <h3>Pro Action Tosca</h3>
                         <p class="bike-inclusion">
@@ -146,10 +145,9 @@
                 </article>
 
                 <article class="bike-card" data-search="polygon siskiu d5 sepeda gunung trail" data-price="20000">
-                    <div class="bike-image image-pro-action-kuning" role="button" tabindex="0" aria-label="Sepeda gunung Polygon Siskiu D5" title="Klik untuk memperbesar foto">
-                    </div>
+                    <a class="bike-image image-pro-action-kuning" href="img/Pro%20Action%20Kuning.jpg" data-pswp-width="3024" data-pswp-height="3024" data-pswp-caption="Pro Action Kuning" aria-label="Sepeda gunung Polygon Siskiu D5"></a>
                     <div class="bike-details">
-                        <h3>Pro Action Kuning</h3>
+                        <h3>Pro Action Yellow</h3>
                         <p class="bike-inclusion">
                             <i data-lucide="droplets" aria-hidden="true"></i>
                             <strong>GRATIS!</strong>
@@ -170,10 +168,9 @@
                 </article>
 
                 <article class="bike-card" data-search="united miami city bike sepeda kota" data-price="20000">
-                    <div class="bike-image image-kalcer-merah" role="button" tabindex="0" aria-label="Sepeda kota United Miami" title="Klik untuk memperbesar foto">
-                    </div>
+                    <a class="bike-image image-kalcer-merah" href="img/Kalcer%20Merah.jpg" data-pswp-width="3024" data-pswp-height="3024" data-pswp-caption="Kalcer Merah" aria-label="Sepeda kota United Miami"></a>
                     <div class="bike-details">
-                        <h3>Kalcer Merah</h3>
+                        <h3>Kalcer Red</h3>
                         <p class="bike-inclusion">
                             <i data-lucide="droplets" aria-hidden="true"></i>
                             <strong>GRATIS!</strong>
@@ -194,8 +191,7 @@
                 </article>
 
                 <article class="bike-card" data-search="pacific noris sepeda lipat folding" data-price="20000">
-                    <div class="bike-image image-kalcer-black-pink" role="button" tabindex="0" aria-label="Sepeda lipat Pacific Noris" title="Klik untuk memperbesar foto">
-                    </div>
+                    <a class="bike-image image-kalcer-black-pink" href="img/Kalcer%20Black%20Pink.jpg" data-pswp-width="3024" data-pswp-height="3024" data-pswp-caption="Kalcer Black Pink" aria-label="Sepeda lipat Pacific Noris"></a>
                     <div class="bike-details">
                         <h3>Kalcer Black Pink</h3>
                         <p class="bike-inclusion">
@@ -218,10 +214,9 @@
                 </article>
 
                 <article class="bike-card" data-search="pacific noris sepeda lipat folding" data-price="20000">
-                    <div class="bike-image image-kalcer-biru" role="button" tabindex="0" aria-label="Sepeda lipat Pacific Noris" title="Klik untuk memperbesar foto">
-                    </div>
+                    <a class="bike-image image-kalcer-biru" href="img/Kalcer%20Biru.jpg" data-pswp-width="3024" data-pswp-height="3024" data-pswp-caption="Kalcer Biru" aria-label="Sepeda lipat Pacific Noris"></a>
                     <div class="bike-details">
-                        <h3>Kalcer Biru</h3>
+                        <h3>Kalcer Blue</h3>
                         <p class="bike-inclusion">
                             <i data-lucide="droplets" aria-hidden="true"></i>
                             <strong>GRATIS!</strong>
@@ -234,6 +229,98 @@
                                 <span class="bike-price-option"><strong>Rp40.000</strong> <small>/ 4 jam</small></span>
                             </span>
                             <button class="order-button" type="button" aria-label="Pesan Pacific Noris">
+                                <i data-lucide="message-circle" aria-hidden="true"></i>
+                                <span>Pesan</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="bike-card" data-search="mtb 26 evergreen sepeda gunung" data-price="20000">
+                    <a class="bike-image image-mtb-26-evergreen" href="img/MTB%2026%20Evergreen.jpg" data-pswp-width="1280" data-pswp-height="1280" data-pswp-caption="MTB 26 Evergreen" aria-label="Foto MTB 26 Evergreen"></a>
+                    <div class="bike-details">
+                        <h3>MTB 26 Evergreen</h3>
+                        <p class="bike-inclusion">
+                            <i data-lucide="droplets" aria-hidden="true"></i>
+                            <strong>GRATIS!</strong>
+                            <span>Air mineral &amp; strap kaki</span>
+                        </p>
+                        <div class="bike-footer">
+                            <span class="bike-price">
+                                <span class="bike-price-option"><strong>Rp25.000</strong> <small>/ 2 jam</small></span>
+                                <span class="bike-price-option"><strong>Rp35.000</strong> <small>/ 3 jam</small></span>
+                                <span class="bike-price-option"><strong>Rp40.000</strong> <small>/ 4 jam</small></span>
+                            </span>
+                            <button class="order-button" type="button" aria-label="Pesan MTB 26 Evergreen">
+                                <i data-lucide="message-circle" aria-hidden="true"></i>
+                                <span>Pesan</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="bike-card" data-search="mtb 26 genio sepeda gunung" data-price="20000">
+                    <a class="bike-image image-mtb-26-genio" href="img/MTB%2026%20Genio.jpg" data-pswp-width="1280" data-pswp-height="1280" data-pswp-caption="MTB 26 Genio" aria-label="Foto MTB 26 Genio"></a>
+                    <div class="bike-details">
+                        <h3>MTB 26 Genio</h3>
+                        <p class="bike-inclusion">
+                            <i data-lucide="droplets" aria-hidden="true"></i>
+                            <strong>GRATIS!</strong>
+                            <span>Air mineral &amp; strap kaki</span>
+                        </p>
+                        <div class="bike-footer">
+                            <span class="bike-price">
+                                <span class="bike-price-option"><strong>Rp25.000</strong> <small>/ 2 jam</small></span>
+                                <span class="bike-price-option"><strong>Rp35.000</strong> <small>/ 3 jam</small></span>
+                                <span class="bike-price-option"><strong>Rp40.000</strong> <small>/ 4 jam</small></span>
+                            </span>
+                            <button class="order-button" type="button" aria-label="Pesan MTB 26 Genio">
+                                <i data-lucide="message-circle" aria-hidden="true"></i>
+                                <span>Pesan</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="bike-card" data-search="mtb 26 mazara black red sepeda gunung" data-price="20000">
+                    <a class="bike-image image-mtb-26-mazara-black-red" href="img/MTB%2026%20Mazara%20Black-Red.jpg" data-pswp-width="1600" data-pswp-height="1600" data-pswp-caption="MTB 26 Mazara Black-Red" aria-label="Foto MTB 26 Mazara Black-Red"></a>
+                    <div class="bike-details">
+                        <h3>MTB 26 Black-Red</h3>
+                        <p class="bike-inclusion">
+                            <i data-lucide="droplets" aria-hidden="true"></i>
+                            <strong>GRATIS!</strong>
+                            <span>Air mineral &amp; strap kaki</span>
+                        </p>
+                        <div class="bike-footer">
+                            <span class="bike-price">
+                                <span class="bike-price-option"><strong>Rp25.000</strong> <small>/ 2 jam</small></span>
+                                <span class="bike-price-option"><strong>Rp35.000</strong> <small>/ 3 jam</small></span>
+                                <span class="bike-price-option"><strong>Rp40.000</strong> <small>/ 4 jam</small></span>
+                            </span>
+                            <button class="order-button" type="button" aria-label="Pesan MTB 26 Mazara Black-Red">
+                                <i data-lucide="message-circle" aria-hidden="true"></i>
+                                <span>Pesan</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="bike-card" data-search="mtb 26 mazara grey sepeda gunung" data-price="20000">
+                    <a class="bike-image image-mtb-26-mazara-grey" href="img/MTB%2026%20Mazara%20Grey.jpg" data-pswp-width="1280" data-pswp-height="1280" data-pswp-caption="MTB 26 Mazara Grey" aria-label="Foto MTB 26 Mazara Grey"></a>
+                    <div class="bike-details">
+                        <h3>MTB 26 Mazara Grey</h3>
+                        <p class="bike-inclusion">
+                            <i data-lucide="droplets" aria-hidden="true"></i>
+                            <strong>GRATIS!</strong>
+                            <span>Air mineral &amp; strap kaki</span>
+                        </p>
+                        <div class="bike-footer">
+                            <span class="bike-price">
+                                <span class="bike-price-option"><strong>Rp25.000</strong> <small>/ 2 jam</small></span>
+                                <span class="bike-price-option"><strong>Rp35.000</strong> <small>/ 3 jam</small></span>
+                                <span class="bike-price-option"><strong>Rp40.000</strong> <small>/ 4 jam</small></span>
+                            </span>
+                            <button class="order-button" type="button" aria-label="Pesan MTB 26 Mazara Grey">
                                 <i data-lucide="message-circle" aria-hidden="true"></i>
                                 <span>Pesan</span>
                             </button>
@@ -266,14 +353,6 @@
             </div>
         </section>
     </main>
-
-    <dialog class="bike-image-dialog" id="bike-image-dialog" aria-labelledby="bike-image-caption">
-        <button class="bike-image-dialog-close" id="bike-image-dialog-close" type="button" aria-label="Tutup foto">
-            <i data-lucide="x" aria-hidden="true"></i>
-        </button>
-        <div class="bike-image-dialog-photo" id="bike-image-dialog-photo" role="img"></div>
-        <p class="bike-image-dialog-caption" id="bike-image-caption"></p>
-    </dialog>
 
     <footer class="developer-credit" aria-label="Informasi developer">
         <span>Dikembangkan oleh <strong>Irfan Nugraha.S.Kom</strong></span>
