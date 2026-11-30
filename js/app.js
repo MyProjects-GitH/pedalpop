@@ -16,6 +16,33 @@ function updateVisitCount() {
   if (!visitCount) return;
 
   let totalVisits = 1;
+  const visitApiUrl = document.querySelector('meta[name="pedalpop-visit-api"]')?.content.trim();
+
+  if (visitApiUrl) {
+    fetch(`${visitApiUrl}?action=visit&reset=daily`, {
+      cache: "no-store"
+    })
+      .then((response) => {
+        if (!response.ok) throw new Error("Gagal mengambil statistik kunjungan.");
+        return response.json();
+      })
+      .then((data) => {
+        const globalVisits = Number.parseInt(data.count, 10);
+        if (Number.isFinite(globalVisits) && globalVisits >= 0) {
+          visitCount.textContent = `${globalVisits.toLocaleString("id-ID")} kali`;
+        }
+      })
+      .catch(() => {
+        updateLocalVisitCount();
+      });
+    return;
+  }
+
+  updateLocalVisitCount();
+}
+
+function updateLocalVisitCount() {
+  let totalVisits = 1;
   try {
     const now = new Date();
     const today = [
