@@ -29,7 +29,7 @@ function updateVisitCount() {
       .then((data) => {
         const globalVisits = Number.parseInt(data.count, 10);
         if (Number.isFinite(globalVisits) && globalVisits >= 0) {
-          visitCount.textContent = `${globalVisits.toLocaleString("id-ID")} kali`;
+          visitCount.textContent = `${globalVisits.toLocaleString("id-ID")}x`;
         }
       })
       .catch(() => {
