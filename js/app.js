@@ -10,6 +10,33 @@ const bikeGrid = document.querySelector("#bike-grid");
 const orderButtons = document.querySelectorAll(".order-button");
 let sortDescending = null;
 
+const visitCount = document.querySelector("#visit-count");
+
+function updateVisitCount() {
+  if (!visitCount) return;
+
+  let totalVisits = 1;
+  try {
+    const now = new Date();
+    const today = [
+      now.getFullYear(),
+      String(now.getMonth() + 1).padStart(2, "0"),
+      String(now.getDate()).padStart(2, "0")
+    ].join("-");
+    const savedDate = localStorage.getItem("pedalpop_visit_date");
+    const savedVisits = Number.parseInt(localStorage.getItem("pedalpop_visit_count") || "0", 10);
+    const isSameDay = savedDate === today;
+
+    totalVisits = isSameDay && Number.isFinite(savedVisits) ? savedVisits + 1 : 1;
+    localStorage.setItem("pedalpop_visit_date", today);
+    localStorage.setItem("pedalpop_visit_count", String(totalVisits));
+  } catch {
+    // The counter remains visible even if browser storage is unavailable.
+  }
+
+  visitCount.textContent = `${totalVisits.toLocaleString("id-ID")} kali`;
+}
+
 function filterBikes() {
   const query = searchInput.value.trim().toLocaleLowerCase("id");
   let visibleCount = 0;
@@ -80,6 +107,7 @@ for (const button of orderButtons) {
 }
 
 filterBikes();
+updateVisitCount();
 
 if (window.lucide) {
   window.lucide.createIcons();

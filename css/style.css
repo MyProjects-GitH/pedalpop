@@ -240,6 +240,92 @@ h1 span {
     object-fit: contain;
 }
 
+.visit-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 14px 16px;
+    margin: 0 0 28px;
+    background: #f1f7e8;
+    border: 1px solid #dde8cc;
+    border-radius: 16px;
+}
+
+.visit-cta-copy {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.visit-cta-copy p {
+    margin: 0 0 2px;
+    color: var(--forest);
+    font-size: 13px;
+}
+
+.visit-cta-copy strong {
+    color: #557c36;
+    font-family: "Manrope", sans-serif;
+    font-weight: 800;
+}
+
+.visit-cta-copy small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.visit-cta-icon {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    place-items: center;
+    color: var(--forest);
+    background: var(--green);
+    border-radius: 12px;
+}
+
+.visit-cta-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.visit-cta-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    flex: 0 0 auto;
+    padding: 0 13px;
+    color: var(--white);
+    background: var(--forest);
+    border-radius: 11px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    transition: background 160ms ease, transform 160ms ease;
+}
+
+.visit-cta-button:hover {
+    background: #385743;
+}
+
+.visit-cta-button:active {
+    transform: scale(.98);
+}
+
+.visit-cta-button:focus-visible {
+    outline: 2px solid #8ca86c;
+    outline-offset: 3px;
+}
+
+.visit-cta-button svg {
+    width: 15px;
+    height: 15px;
+}
+
 .section-actions {
     display: flex;
     align-items: center;
@@ -1177,6 +1263,18 @@ h3 {
 
     .intro-bike-icon img {
         width: 92px;
+    }
+
+    .visit-cta {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 22px;
+        text-align: left;
+    }
+
+    .visit-cta-button {
+        width: 100%;
     }
 
     /* .bike-grid {
