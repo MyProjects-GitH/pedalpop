@@ -225,6 +225,44 @@ h1 span {
     font-size: 14px;
 }
 
+.maps-fab {
+    position: fixed;
+    right: max(20px, env(safe-area-inset-right));
+    bottom: max(20px, env(safe-area-inset-bottom));
+    z-index: 1000;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    height: 56px;
+    padding: 0 18px;
+    color: var(--forest);
+    background: var(--green);
+    border: 1px solid #a9cd7e;
+    border-radius: 28px;
+    box-shadow: 0 6px 18px rgb(33 45 35 / 24%);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.maps-fab:hover {
+    background: #a9df4e;
+    box-shadow: 0 8px 22px rgb(33 45 35 / 30%);
+    transform: translateY(-2px);
+}
+
+.maps-fab:focus-visible {
+    outline: 3px solid #6f934d;
+    outline-offset: 3px;
+}
+
+.maps-fab svg {
+    width: 20px;
+    height: 20px;
+}
+
 .intro-bike-icon {
     display: grid;
     place-items: center;
@@ -324,6 +362,126 @@ h1 span {
 .visit-cta-button svg {
     width: 15px;
     height: 15px;
+}
+
+.usage-terms {
+    padding: 18px;
+    margin: 0 0 28px;
+    background: #ffffff;
+    border: 1px solid #dde8cc;
+    border-radius: 16px;
+}
+
+.usage-terms-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.usage-terms-heading h2 {
+    margin: 0;
+    color: var(--forest);
+    font-family: "Manrope", sans-serif;
+    font-size: 15px;
+}
+
+.usage-terms-icon {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    place-items: center;
+    color: var(--forest);
+    background: var(--green);
+    border-radius: 10px;
+}
+
+.usage-terms-icon svg {
+    width: 18px;
+    height: 18px;
+}
+
+.usage-terms ul {
+    margin: 0;
+    padding-left: 20px;
+    color: #52615a;
+    font-size: 12px;
+    line-height: 1.7;
+    text-align: justify;
+}
+
+.price-list {
+    padding: 18px;
+    margin: 0 0 28px;
+    background: #ffffff;
+    border: 1px solid #dde8cc;
+    border-radius: 16px;
+}
+
+.price-list-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.price-list-heading h2 {
+    margin: 0;
+    color: var(--forest);
+    font-family: "Manrope", sans-serif;
+    font-size: 15px;
+}
+
+.price-list-icon {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    place-items: center;
+    color: var(--forest);
+    background: var(--green);
+    border-radius: 10px;
+}
+
+.price-list-icon svg {
+    width: 18px;
+    height: 18px;
+}
+
+.price-list-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 0;
+}
+
+.student-price-list .price-list-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.price-list-option {
+    display: flex;
+    min-width: 0;
+    min-height: 56px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 8px 4px;
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid #dfe4dc;
+    border-radius: 11px;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.price-list-note {
+    margin: 12px 0 0;
+    color: var(--muted);
+    font-size: 12px;
 }
 
 .section-actions {
@@ -636,9 +794,9 @@ h3 {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 7px;
+    gap: 5px;
     min-height: 40px;
-    padding: 0 13px;
+    padding: 0 25px;
     color: var(--forest);
     background: var(--green);
     border: 0;
@@ -665,8 +823,8 @@ h3 {
 }
 
 .order-button svg {
-    width: 15px;
-    height: 15px;
+    width: 13px;
+    height: 13px;
 }
 
 .empty-state {
@@ -791,12 +949,14 @@ h3 {
 
 .developer-credit {
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 12px;
+    gap: 6px;
     padding: 16px 20px 24px;
     color: var(--muted);
     font-size: 12px;
+    margin-bottom: 40px;
 }
 
 .developer-credit strong {
@@ -1013,6 +1173,47 @@ h3 {
     margin: 0 0 7px;
     font-size: 12px;
     font-weight: 700;
+}
+
+.price-category-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.price-category-option {
+    min-height: 42px;
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid #dfe4dc;
+    border-radius: 11px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.price-category-option[aria-pressed="true"] {
+    color: var(--forest);
+    background: #f5f9ef;
+    border-color: #8ca86c;
+    box-shadow: 0 0 0 2px rgb(184 239 98 / 24%);
+}
+
+.price-category-option:hover {
+    border-color: #8ca86c;
+}
+
+.price-category-option:focus-visible {
+    outline: 0;
+    border-color: #8ca86c;
+    box-shadow: 0 0 0 3px rgb(184 239 98 / 24%);
+}
+
+.price-category-note {
+    margin: 0 0 16px;
+    color: var(--muted);
+    font-size: 11px;
 }
 
 .rental-duration-options {
@@ -1275,6 +1476,11 @@ h3 {
 
     .visit-cta-button {
         width: 100%;
+    }
+
+    .usage-terms,
+    .price-list {
+        margin-bottom: 22px;
     }
 
     /* .bike-grid {

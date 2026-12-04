@@ -76,23 +76,17 @@
                     </div>
                 </div>
 
+                <span class="rental-duration-label" id="price-category-label">Pilih kategori harga</span>
+                <div class="price-category-options" id="price-category" role="group" aria-labelledby="price-category-label">
+                    <button class="price-category-option" type="button" aria-pressed="true" data-category="regular">Reguler</button>
+                    <button class="price-category-option" type="button" aria-pressed="false" data-category="student">Santri</button>
+                </div>
+                <p class="price-category-note" id="price-category-note" aria-live="polite">Tarif reguler.</p>
+
                 <div class="order-form-row">
                     <div>
                         <span class="rental-duration-label" id="rental-hours-label">Pilih durasi sewa</span>
-                        <div class="rental-duration-options" id="rental-hours" role="radiogroup" aria-labelledby="rental-hours-label">
-                            <div class="rental-duration-option" role="radio" aria-checked="true" tabindex="0" data-duration="2" data-price="25000">
-                                <span>2 jam</span>
-                                <span>Rp25.000</span>
-                            </div>
-                            <div class="rental-duration-option" role="radio" aria-checked="false" tabindex="-1" data-duration="3" data-price="35000">
-                                <span>3 jam</span>
-                                <span>Rp35.000</span>
-                            </div>
-                            <div class="rental-duration-option" role="radio" aria-checked="false" tabindex="-1" data-duration="4" data-price="40000">
-                                <span>4 jam</span>
-                                <span>Rp40.000</span>
-                            </div>
-                        </div>
+                        <div class="rental-duration-options" id="rental-hours" role="radiogroup" aria-labelledby="rental-hours-label"></div>
                         <input id="rental-hours-value" name="rentalHours" type="hidden" value="2" />
                     </div>
                 </div>

@@ -21,21 +21,42 @@ const orderLayout = document.querySelector("#order-layout");
 const orderError = document.querySelector("#order-error");
 const orderForm = document.querySelector("#order-form");
 const rentalDurationGroup = document.querySelector("#rental-hours");
-const rentalDurationOptions = [...document.querySelectorAll(".rental-duration-option")];
 const rentalDurationInput = document.querySelector("#rental-hours-value");
+const priceCategoryGroup = document.querySelector("#price-category");
+const priceCategoryButtons = [...document.querySelectorAll(".price-category-option")];
+const priceCategoryNote = document.querySelector("#price-category-note");
 const orderTotalPrice = document.querySelector("#order-total-price");
 const orderBikePrice = document.querySelector("#order-bike-price");
 const orderBikeDuration = document.querySelector("#order-bike-duration");
 const orderBikeImage = document.querySelector("#order-bike-image");
+const rentalPricesByCategory = {
+  regular: [
+    { duration: 2, price: 25000 },
+    { duration: 3, price: 35000 },
+    { duration: 4, price: 40000 }
+  ],
+  student: [
+    { duration: 1, price: 15000 },
+    { duration: 2, price: 20000 }
+  ]
+};
 const currencyFormatter = new Intl.NumberFormat("id-ID", {
   style: "currency",
   currency: "IDR",
   maximumFractionDigits: 0
 });
 const whatsappNumber = "62882000513178";
+let selectedPriceCategory = "regular";
 
 function updateTotal() {
   const selectedOption = getSelectedRentalDuration();
+  if (!selectedOption) {
+    orderBikePrice.textContent = "Pilih durasi";
+    orderBikeDuration.textContent = "";
+    orderTotalPrice.textContent = "-";
+    return;
+  }
+
   const duration = Number(selectedOption.dataset.duration);
   const price = Number(selectedOption.dataset.price);
 
@@ -52,10 +73,12 @@ function updateTotal() {
 }
 
 function getSelectedRentalDuration() {
-  return rentalDurationOptions.find((option) => option.getAttribute("aria-checked") === "true");
+  return [...rentalDurationGroup.querySelectorAll(".rental-duration-option")]
+    .find((option) => option.getAttribute("aria-checked") === "true");
 }
 
 function selectRentalDuration(option) {
+  const rentalDurationOptions = [...rentalDurationGroup.querySelectorAll(".rental-duration-option")];
   for (const durationOption of rentalDurationOptions) {
     const isSelected = durationOption === option;
     durationOption.setAttribute("aria-checked", String(isSelected));
@@ -63,6 +86,43 @@ function selectRentalDuration(option) {
   }
 
   rentalDurationInput.value = option.dataset.duration;
+  updateTotal();
+}
+
+function selectPriceCategory(category) {
+  const prices = rentalPricesByCategory[category];
+  if (!prices) {
+    return;
+  }
+
+  selectedPriceCategory = category;
+  for (const button of priceCategoryButtons) {
+    button.setAttribute("aria-pressed", String(button.dataset.category === category));
+  }
+
+  priceCategoryNote.textContent = category === "student"
+    ? "Catatan : Memberikan/menunjukan identitas santri."
+    : "Catatan : Memberikan identitas (KTP/SIM/Kartu Pelajar).";
+
+  rentalDurationGroup.replaceChildren();
+  prices.forEach(({ duration, price }, index) => {
+    const option = document.createElement("div");
+    option.className = "rental-duration-option";
+    option.setAttribute("role", "radio");
+    option.setAttribute("aria-checked", String(index === 0));
+    option.tabIndex = index === 0 ? 0 : -1;
+    option.dataset.duration = String(duration);
+    option.dataset.price = String(price);
+
+    const durationLabel = document.createElement("span");
+    durationLabel.textContent = `${duration} jam`;
+    const priceLabel = document.createElement("span");
+    priceLabel.textContent = currencyFormatter.format(price);
+    option.append(durationLabel, priceLabel);
+    rentalDurationGroup.append(option);
+  });
+
+  rentalDurationInput.value = String(prices[0].duration);
   updateTotal();
 }
 
@@ -82,6 +142,14 @@ if (
   document.querySelector("#order-bike-name").textContent = bikeName;
   orderLayout.hidden = false;
 
+  priceCategoryGroup.addEventListener("click", (event) => {
+    const button = event.target.closest(".price-category-option");
+    if (button && priceCategoryGroup.contains(button)) {
+      selectPriceCategory(button.dataset.category);
+    }
+  });
+  selectPriceCategory(selectedPriceCategory);
+
   rentalDurationGroup.addEventListener("click", (event) => {
     const option = event.target.closest(".rental-duration-option");
     if (option && rentalDurationGroup.contains(option)) {
@@ -90,6 +158,7 @@ if (
     }
   });
   rentalDurationGroup.addEventListener("keydown", (event) => {
+    const rentalDurationOptions = [...rentalDurationGroup.querySelectorAll(".rental-duration-option")];
     const currentIndex = rentalDurationOptions.indexOf(event.target);
     if (currentIndex === -1) {
       return;
@@ -131,6 +200,7 @@ if (
     const rentalHours = Number(formData.get("rentalHours"));
     const rentalPrice = Number(selectedOption.dataset.price);
     const total = currencyFormatter.format(rentalPrice);
+    const priceCategory = selectedPriceCategory === "student" ? "Santri" : "Reguler";
     const message = [
       "Halo PedalPOP, saya ingin memesan sepeda:",
       ``,
@@ -138,6 +208,7 @@ if (
       `Nomor WhatsApp : ${customerPhone}`,
       ``,
       `Sepeda : ${bikeName}`,
+      `Kategori harga : ${priceCategory}`,
       `Tarif : ${total} / ${rentalHours} jam`,
       `Jam booking : ${bookingTime}`,
       `Tanggal sewa : ${rentalDate}`,
